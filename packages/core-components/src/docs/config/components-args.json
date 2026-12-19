@@ -759,10 +759,10 @@
           "summary": "string"
         },
         "defaultValue": {
-          "summary": "'8px'"
+          "summary": "''"
         }
       },
-      "description": "It is used to customise the margin of chip component"
+      "description": "Overrides the left margin of the chip. An empty value uses the theme spacing."
     },
     "disabled": {
       "control": {
