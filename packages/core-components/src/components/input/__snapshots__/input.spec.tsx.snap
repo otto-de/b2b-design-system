@@ -13,9 +13,11 @@ exports[`should apply an error style to the host element if invalid is set to tr
       <input class="b2b-input__native-input b2b-input__native-input--align-left" type="text">
       <slot name="end"></slot>
     </div>
-    <span>
-      This is a test error
-    </span>
+    <div class="b2b-input__messages">
+      <span>
+        This is a test error
+      </span>
+    </div>
   </mock:shadow-root>
 </b2b-input>
 `;
@@ -33,11 +35,13 @@ exports[`should render a hint if invalid and disabled are true at the same time 
       <input class="b2b-input__native-input b2b-input__native-input--align-left b2b-input__native-input--disabled" disabled="" type="text">
       <slot name="end"></slot>
     </div>
-    <span>
-      <slot name="hint">
-        This is a test hint
-      </slot>
-    </span>
+    <div class="b2b-input__messages">
+      <span>
+        <slot name="hint">
+          This is a test hint
+        </slot>
+      </span>
+    </div>
   </mock:shadow-root>
 </b2b-input>
 `;
@@ -55,11 +59,13 @@ exports[`should render a hint message if a hint string is specified 1`] = `
       <input class="b2b-input__native-input b2b-input__native-input--align-left" type="text">
       <slot name="end"></slot>
     </div>
-    <span>
-      <slot name="hint">
-        This is a test hint
-      </slot>
-    </span>
+    <div class="b2b-input__messages">
+      <span>
+        <slot name="hint">
+          This is a test hint
+        </slot>
+      </span>
+    </div>
   </mock:shadow-root>
 </b2b-input>
 `;
@@ -77,9 +83,11 @@ exports[`should render an error message if an error is specified and the input i
       <input class="b2b-input__native-input b2b-input__native-input--align-left" type="text">
       <slot name="end"></slot>
     </div>
-    <span>
-      This is a test error
-    </span>
+    <div class="b2b-input__messages">
+      <span>
+        This is a test error
+      </span>
+    </div>
   </mock:shadow-root>
 </b2b-input>
 `;
