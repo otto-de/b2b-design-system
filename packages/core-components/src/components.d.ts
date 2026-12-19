@@ -266,7 +266,7 @@ export namespace Components {
     }
     interface B2bChipComponent {
         /**
-          * It is used to customise the margin of chip component
+          * Overrides the left margin of the chip. An empty value uses the theme spacing.
          */
         "customMargin": string;
         /**
@@ -3044,7 +3044,7 @@ declare namespace LocalJSX {
     }
     interface B2bChipComponent {
         /**
-          * It is used to customise the margin of chip component
+          * Overrides the left margin of the chip. An empty value uses the theme spacing.
          */
         "customMargin"?: string;
         /**
