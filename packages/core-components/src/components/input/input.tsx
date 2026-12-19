@@ -187,11 +187,16 @@ export class InputComponent {
   }
 
   render() {
+    const disabled = this.disabled || this.groupDisabled;
+    const invalid = this.invalid && !disabled;
+    const hasHint = Boolean(this.hint || this.hintSlot);
+    const error = !disabled && this.error;
+
     return (
       <Host
         class={{
           'b2b-input': true,
-          'b2b-input--error': this.invalid && !this.disabled,
+          'b2b-input--error': invalid,
         }}>
         {(this.label || this.labelSlot) && (
           <b2b-input-label id={this.name} required={this.required}>
@@ -202,7 +207,7 @@ export class InputComponent {
           class={{
             'b2b-input__wrapper': true,
             'b2b-input__wrapper--focused': this.hasFocus,
-            'b2b-input__wrapper--disabled': this.disabled || this.groupDisabled,
+            'b2b-input__wrapper--disabled': disabled,
           }}>
           <slot name="start"></slot>
           {this.hasTextPrefix && <div class="border"></div>}
@@ -210,15 +215,14 @@ export class InputComponent {
             class={{
               'b2b-input__native-input': true,
               ['b2b-input__native-input--align-' + this.inputTextAlign]: true,
-              'b2b-input__native-input--disabled':
-                this.disabled || this.groupDisabled,
+              'b2b-input__native-input--disabled': disabled,
             }}
             aria-labelledby={this.name}
             type={this.type}
             placeholder={this.placeholder}
             value={this.value}
             name={this.name}
-            disabled={this.disabled || this.groupDisabled}
+            disabled={disabled}
             autoFocus={this.focusOnLoad}
             onFocus={this.onFocus}
             onBlur={this.onBlur}
@@ -228,18 +232,15 @@ export class InputComponent {
           {this.hasTextSuffix && <div class="border"></div>}
           <slot name="end"></slot>
         </div>
-        {(this.hint !== undefined || this.hintSlot) &&
-        (!this.invalid || this.disabled || this.groupDisabled) ? (
-          <span>
-            <slot name="hint">{this.hint}</slot>
-          </span>
-        ) : (
-          ''
-        )}
-        {this.error !== undefined && this.invalid && !this.disabled ? (
-          <span>{this.error}</span>
-        ) : (
-          ''
+        {(hasHint || error) && (
+          <div class="b2b-input__messages">
+            {hasHint && (
+              <span inert={invalid}>
+                <slot name="hint">{this.hint}</slot>
+              </span>
+            )}
+            {error && <span inert={!invalid}>{error}</span>}
+          </div>
         )}
       </Host>
     );

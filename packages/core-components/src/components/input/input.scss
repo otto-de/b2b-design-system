@@ -86,12 +86,23 @@
     color: var(--b2b-color-black-100);
   }
 
-  span {
+  // Let the taller message size the row, even when it wraps.
+  .b2b-input__messages {
+    display: grid;
+    margin-top: var(--b2b-size-7);
+    overflow-wrap: anywhere;
     font-size: var(--b2b-size-copy-50);
     line-height: var(--b2b-size-copy-line-height-75);
-    display: block;
-    margin-top: var(--b2b-size-7);
     color: var(--b2b-color-grey-300);
+
+    span {
+      grid-area: 1 / 1;
+    }
+
+    // Slotted components can set their own visibility.
+    span[inert] {
+      opacity: 0;
+    }
   }
 }
 
@@ -114,7 +125,7 @@
     outline-offset: -1px;
   }
 
-  span {
+  .b2b-input__messages {
     color: var(--b2b-color-error-100);
   }
 }
