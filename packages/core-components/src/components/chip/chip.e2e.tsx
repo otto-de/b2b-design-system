@@ -134,6 +134,29 @@ describe('B2B-Chip-Component', () => {
     expect(label).toHaveClass('b2b-chip__label--strikethrough');
   });
 
+  it('should apply custom margins and restore the theme spacing when removed', async () => {
+    const page = await newE2EPage();
+    await page.setContent(
+      `<b2b-chip-component label="chip" style="--b2b-size-20: 10px"></b2b-chip-component>`,
+    );
+
+    const host = await page.find('b2b-chip-component');
+    const chip = await page.find('b2b-chip-component >>> .b2b-chip');
+    expect((await chip.getComputedStyle()).marginLeft).toBe('10px');
+
+    host.setAttribute('custom-margin', '12px');
+    await page.waitForChanges();
+    expect((await chip.getComputedStyle()).marginLeft).toBe('12px');
+
+    host.setAttribute('custom-margin', '0px');
+    await page.waitForChanges();
+    expect((await chip.getComputedStyle()).marginLeft).toBe('0px');
+
+    host.removeAttribute('custom-margin');
+    await page.waitForChanges();
+    expect((await chip.getComputedStyle()).marginLeft).toBe('10px');
+  });
+
   it('should truncate chip text when max width is set', async () => {
     const page = await newE2EPage();
     await page.setContent(

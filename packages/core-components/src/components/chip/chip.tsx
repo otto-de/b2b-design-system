@@ -42,8 +42,8 @@ export class B2bChipComponent {
   /** It is only used when the chip component participates in a group */
   @Prop({ reflect: true }) value?: any;
 
-  /** It is used to customise the margin of chip component */
-  @Prop() customMargin: string = '8px';
+  /** Overrides the left margin of the chip. An empty value uses the theme spacing. */
+  @Prop() customMargin: string = '';
 
   /** Sets a maximum width for the chip so the label can truncate when space is limited. */
   @Prop({ reflect: true }) maxWidth?: string;
@@ -90,7 +90,7 @@ export class B2bChipComponent {
               !this.disabled && this.type !== undefined,
             'b2b-chip--disabled': this.disabled,
           }}
-          style={this.maxWidth ? { maxWidth: this.maxWidth } : undefined}>
+          style={{ marginLeft: this.customMargin, maxWidth: this.maxWidth }}>
           <span
             class={{
               'b2b-chip__label': true,
